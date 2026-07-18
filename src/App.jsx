@@ -566,7 +566,9 @@ export default function KeeperCoach() {
         * { box-sizing: border-box; border-radius: 0 !important; }
         html { scroll-behavior: smooth; }
         html, body, #root { background: ${C.bg}; margin: 0; min-height: 100%; }
-        body { overscroll-behavior-y: none; -webkit-text-size-adjust: 100%; }
+        html, body { overscroll-behavior: none; overscroll-behavior-x: none; overscroll-behavior-y: none; height: 100%; }
+        body { -webkit-text-size-adjust: 100%; position: fixed; inset: 0; overflow: hidden; }
+        #root { height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: none; -webkit-overflow-scrolling: touch; }
         button, .kc-chip { user-select: none; -webkit-user-select: none; }
         .kc-card { border-width: 2px !important; box-shadow: 4px 4px 0 rgba(0,0,0,0.45), inset 0 2px 0 rgba(255,255,255,0.05); animation: kc-fadein 0.28s ease both; line-height: 1.5; }
         .kc-btn { border-width: 2px !important; box-shadow: 3px 3px 0 rgba(0,0,0,0.6); transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease; font-size: 1.1em !important; }
@@ -645,7 +647,7 @@ export default function KeeperCoach() {
         <StatusBadge qs={qs} onClick={() => setView("injury")} />
       </header>
 
-      <main key={view} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ padding: "14px 16px", animation: `kc-slide-${dir} 0.3s cubic-bezier(0.22, 1, 0.36, 1) both`, minHeight: "60vh", position: "relative", willChange: "transform, opacity" }}>
+      <main key={view} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ padding: "14px 16px", animation: `kc-slide-${dir} 0.3s cubic-bezier(0.22, 1, 0.36, 1) both`, minHeight: "60vh", position: "relative", willChange: "transform, opacity", touchAction: "pan-y" }}>
         <div className="kc-wipe" />
         {view === "home" && (
           <Home
